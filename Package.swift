@@ -5,8 +5,8 @@
 
 import PackageDescription
 
-let version = "1.8.29"
-let checksum = "63e2c132d9829420e7179734ef4e980f3ade98a7c0310eea6c48a746aa71976d"
+let version = "1.9.0"
+let checksum = "0b8343edc2fd15f84536363c898e6636bc6e22be768752a201b13440ffee9a0b"
 
 let package = Package(
     name: "TypomatEngine",
