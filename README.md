@@ -7,7 +7,7 @@ Makes fonts from a recipe, on the device. iOS 17, macOS 14 and Mac Catalyst 17 o
 In Xcode, add the package at `https://github.com/MarcoLuthi/typomat-engine-open`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "1.9.1")
+.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.0")
 ```
 
 It needs no account or token. Your licence key, in your code, decides what the engine does.
@@ -34,12 +34,35 @@ let font = try await TypomatEngine.registerFont(data)
 Text("Hello").font(.custom(font.postScriptName, size: 32))
 ```
 
-A recipe is `Codable`. Store it instead of the font: it's about a kilobyte and compiles to the same bytes every time.
+A recipe is `Codable`. Store it instead of the font: it's about a kilobyte and compiles to the same bytes every time, and later engines read it again (from format 3, which 2.0.0 writes).
 
 ```swift
 let stored = try JSONEncoder().encode(recipe)
 let again = try JSONDecoder().decode(Recipe.self, from: stored)
 ```
+
+## Families
+
+A font is drawn in one family: one way of drawing every letter, such as `"sans"`, `"didone"`, `"blackletter"` or `"pixel"`. There are 17. A recipe that names none is `"sans"`.
+
+```swift
+let display = Recipe(name: "Acme Didone", family: "didone", parameters: ["weight": 118, "contrast": 0.92])
+```
+
+Each family has its own parameters, with its own ranges and defaults, and only those apply: a parameter the family doesn't have throws a `TypomatError` with code `.unknownParameter`. A sans font also has a `design`: `"grotesque"` (the default), `"geometric"` or `"humanist"`.
+
+`Catalog.families` lists each family with its parameters (`dials`) and its named starting points (`starts`), 36 in all. `family.recipe(start)` makes a start into a recipe:
+
+```swift
+let catalog = try engine.catalog()
+let didone = catalog.families.first { $0.id == "didone" }!
+var recipe = didone.recipe(didone.starts[0])   // the Didone start
+recipe.parameters["weight"] = 130
+```
+
+`catalog.familyGroups` files the starts in the order a picker shows them: Sans, Serif, Mono, Italic, Pen, Script, Hand, Display and Pixel.
+
+Version 2.0.0 brought families in. `engine.presets()` and `Preset` are gone, and so are the switch parameters `mono`, `nib`, `facet`, `reverse`, `deco`, `cursive`, `script` and `crafted`. A recipe stored by 1.9.1 or before (format 1 or 2) still decodes, but the engine refuses it with code `old_format`.
 
 ## Smaller fonts and other formats
 
@@ -62,7 +85,7 @@ These are synchronous and safe on any thread. A dial can call them on every chan
 
 ## What else it has
 
-`engine.catalog()` lists every parameter with its range, and every character. `engine.presets()` gives the named styles, each with a `.recipe`. `engine.metrics(recipe)` and `engine.family(recipe)` do what they say. Everything that can fail throws a `TypomatError`, with a `code` to branch on and a `message` for your logs.
+`engine.catalog()` lists every parameter with its widest range, every character, and the families with their parameters and starting points (above). `engine.metrics(recipe)` gives its ascender, descender, cap height and line spacing, in font units. `engine.family(recipe)` gives the weights a recipe makes, its own and those in `recipe.weights`: a font family in the menu's sense, not the recipe's `family`. Everything that can fail throws a `TypomatError`, with a `code` to branch on and a `message` for your logs.
 
 ## Without a licence
 
