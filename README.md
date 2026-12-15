@@ -2,7 +2,7 @@
 
 Typomat Engine makes real fonts from a handful of numbers. Pick a family, such as a sans, a Didone, a slab or a script, and set its dials: weight, contrast, width, serifs, slant and more. The engine draws every letter to match and compiles a font you can install, ship or use straight away. It runs on the device, in a fraction of a second, with no network and no dependencies.
 
-It isn't AI. Every letter is drawn by hand-written code that follows the dials, so the same numbers always give the same font, byte for byte, on every device. It's the engine inside the [Typomat](https://www.typomat.app) app.
+It doesn't use AI. Every letter is drawn by hand-written code that follows the dials, so the same numbers always give the same font, byte for byte, on every device.
 
 ## What you can build with it
 
@@ -25,7 +25,7 @@ It isn't AI. Every letter is drawn by hand-written code that follows the dials, 
 In Xcode, add the package at `https://github.com/MarcoLuthi/typomat-engine-open`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.0")
+.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.1")
 ```
 
 It needs no account or token. Your licence key, in your code, decides what the engine does.
@@ -47,7 +47,7 @@ recipe.metadata.designer = "Acme"
 let data = try await engine.compile(recipe)
 try data.write(to: fileURL)
 
-// Or use it in this app straight away.
+// Or use it in your app straight away.
 let font = try await TypomatEngine.registerFont(data)
 Text("Hello").font(.custom(font.postScriptName, size: 32))
 ```
