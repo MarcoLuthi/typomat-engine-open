@@ -25,7 +25,7 @@ It doesn't use AI. Every letter is drawn by hand-written code that follows the d
 In Xcode, add the package at `https://github.com/MarcoLuthi/typomat-engine-open`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.1")
+.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.2")
 ```
 
 It needs no account or token. Your licence key, in your code, decides what the engine does.
