@@ -15,7 +15,7 @@ It doesn't use AI. Every letter is drawn by hand-written code that follows the d
 
 - **17 families**, each drawing every letter its own way: sans, display sans, book serif, Didone, Clarendon, slab, monospace, typewriter, italic, chancery, calligraphic, blackletter, script, octagon, Art Deco, Italienne and pixel.
 - **36 named starting points**, from Standard, Grotesk and Old Style to Fat Face, Stencil, Brush, Drop Shade and Dot Matrix, grouped as Sans, Serif, Mono, Italic, Pen, Script, Hand, Display and Pixel.
-- **120 parameters** across the families, each with its own range and default.
+- **156 parameters** across the families, each with its own range and default.
 - **271 characters**: the Latin alphabet with the accents of most European languages, figures, punctuation and common symbols, kerned.
 - **TTF, OTF, WOFF and WOFF2** output.
 - iOS 17, macOS 14 and Mac Catalyst 17 or later. A signed binary Swift package with no network use.
@@ -25,7 +25,7 @@ It doesn't use AI. Every letter is drawn by hand-written code that follows the d
 In Xcode, add the package at `https://github.com/MarcoLuthi/typomat-engine-open`, or in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.0.3")
+.package(url: "https://github.com/MarcoLuthi/typomat-engine-open", from: "2.1.0")
 ```
 
 It needs no account or token. Your licence key, in your code, decides what the engine does.
